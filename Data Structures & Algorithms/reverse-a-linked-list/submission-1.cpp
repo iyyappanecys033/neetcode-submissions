@@ -1,0 +1,31 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+        //declare 3 pointer variables prev,curr and next
+       ListNode* prev=nullptr;
+       ListNode* curr=head;
+       ListNode* next=nullptr;
+       //loop until the curr
+       while(curr)
+       {
+          //reverse logic
+          next=curr->next;
+          curr->next=prev;
+          prev=curr;
+          curr=next;
+       }
+       //return the prev as the head
+       return prev;
+    }
+};
